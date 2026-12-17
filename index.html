@@ -10,6 +10,16 @@
       name="description"
       content="CBSE school in Kichha, Uttarakhand offering Nursery to Class 12 and defence preparation for Classes 9–12."
     />
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBF7DRW2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -80,40 +90,94 @@
             <button type="button" class="enq-close" id="enqClose" aria-label="Close form">&times;</button>
           </div>
           <form id="enqForm" novalidate>
+            <!-- Parent's Name -->
             <div class="f-group">
-              <input class="f-control" type="text" name="name" placeholder="Parent / Guardian name*" required />
+              <input
+                class="f-control"
+                type="text"
+                id="fParent"
+                name="parents_name"
+                placeholder="Parent's Name*"
+                autocomplete="name"
+                required
+              />
+              <span class="f-err" id="errParent"></span>
             </div>
+            <!-- Student's Name -->
+            <div class="f-group">
+              <input
+                class="f-control"
+                type="text"
+                id="fStudent"
+                name="student_full_name"
+                placeholder="Student's Full Name*"
+                required
+              />
+              <span class="f-err" id="errStudent"></span>
+            </div>
+            <!-- Mobile Number -->
             <div class="f-group">
               <input
                 class="f-control"
                 type="tel"
+                id="fPhone"
                 name="phone"
-                placeholder="Phone number*"
-                pattern="[0-9+\s\-]{10,15}"
+                placeholder="Mobile Number (10 digits)*"
+                maxlength="10"
+                pattern="[6-9][0-9]{9}"
+                inputmode="numeric"
                 required
               />
+              <span class="f-err" id="errPhone"></span>
             </div>
-            <div class="f-group"><input class="f-control" type="email" name="email" placeholder="Email address" /></div>
+            <!-- Email -->
             <div class="f-group">
-              <select class="f-control" name="class" required>
-                <option value="">Admission sought for*</option>
-                <option>Nursery – UKG</option>
-                <option>Class 1 – 5</option>
-                <option>Class 6 – 8</option>
-                <option>Class 9 – 12</option>
-                <option>Himalayan Defence Academy (9–12)</option>
+              <input
+                class="f-control"
+                type="email"
+                id="fEmail"
+                name="email"
+                placeholder="Email Address*"
+                autocomplete="email"
+                required
+              />
+              <span class="f-err" id="errEmail"></span>
+            </div>
+            <!-- Interested Admission Class -->
+            <div class="f-group">
+              <select class="f-control" id="fClass" name="class" required>
+                <option value="">Interested Admission Class*</option>
+                <option value="Class IX">Class IX</option>
+                <option value="Class X">Class X</option>
+                <option value="Class XI">Class XI</option>
+                <option value="Class XII">Class XII</option>
+                <option value="Other">Other</option>
               </select>
+              <span class="f-err" id="errClass"></span>
             </div>
+            <!-- Interested Programme -->
             <div class="f-group">
-              <textarea class="f-control" name="message" placeholder="Message (optional)"></textarea>
+              <select class="f-control" id="fProg" name="interested_programme" required>
+                <option value="">Interested Programme*</option>
+                <option value="Regular School Education">Regular School Education</option>
+                <option value="School Education + Defence Preparation">School Education + Defence Preparation</option>
+                <option value="Need Counselling / More Information">Need Counselling / More Information</option>
+              </select>
+              <span class="f-err" id="errProg"></span>
             </div>
-            <button type="submit" class="btn-hps btn-red">
+            <!-- City -->
+            <div class="f-group">
+              <input class="f-control" type="text" id="fCity" name="city" placeholder="City / Location*" required />
+              <span class="f-err" id="errCity"></span>
+            </div>
+
+            <button type="submit" class="btn-hps btn-red" id="enqSubmitBtn">
               Submit Enquiry
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M2 8h11M9 4l4 4-4 4" />
               </svg>
             </button>
-            <p class="form-msg" id="formMsg">Thank you! We will contact you shortly.</p>
+            <p class="form-msg f-err-global" id="formMsg"></p>
           </form>
         </div>
       </aside>
@@ -1073,6 +1137,41 @@
       </footer>
     </main>
 
+    <!-- Fixed Call + WhatsApp buttons -->
+    <div class="fab-stack" aria-label="Quick contact">
+      <a href="tel:+918006105800" class="fab fab-call" aria-label="Call us">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+          />
+        </svg>
+      </a>
+      <a
+        href="https://wa.me/918006105800"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fab fab-wa"
+        aria-label="WhatsApp us"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.914.914l5.55-1.489A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.715 9.715 0 01-4.964-1.364l-.355-.214-3.684.989.988-3.611-.232-.373A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"
+          />
+        </svg>
+      </a>
+    </div>
+    <!-- End fixed buttons -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
     <script>
@@ -1215,30 +1314,200 @@
         onScroll();
         render();
 
-        // Form submit - apni Google Apps Script / API URL yaha daalo
-        var form = document.getElementById('enqForm'),
-          msg = document.getElementById('formMsg');
-        var ENDPOINT = ''; // e.g. 'https://script.google.com/macros/s/XXXX/exec'
+        // =================== FORM SUBMIT ===================
+        var form = document.getElementById('enqForm');
+        var msg = document.getElementById('formMsg');
+        var submitBtn = document.getElementById('enqSubmitBtn');
+
+        var CRM_API = 'https://crm.mediagarh.com/CRM/api/leads/create';
+        var CRM_API_KEY = 'b62d20f5cd5e82d3ee1cfe7fc85cccbbe43db37e36830923557c912602afe023';
+        var FORM_ID = 121;
+
+        // --- inline validation helpers ---
+        function trimVal(id) {
+          return document.getElementById(id).value.trim();
+        }
+        function showErr(id, txt) {
+          var el = document.getElementById(id);
+          el.textContent = txt;
+          el.style.display = txt ? 'block' : 'none';
+        }
+        function clearErr(id) {
+          showErr(id, '');
+        }
+
+        // live-clear errors on input/change
+        [
+          ['fParent', 'errParent'],
+          ['fStudent', 'errStudent'],
+          ['fPhone', 'errPhone'],
+          ['fEmail', 'errEmail'],
+          ['fClass', 'errClass'],
+          ['fProg', 'errProg'],
+          ['fCity', 'errCity'],
+        ].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (!el) return;
+          el.addEventListener('input', function () {
+            clearErr(pair[1]);
+          });
+          el.addEventListener('change', function () {
+            clearErr(pair[1]);
+          });
+        });
+
+        function validateForm() {
+          var ok = true;
+          var parent = trimVal('fParent');
+          var student = trimVal('fStudent');
+          var phone = trimVal('fPhone');
+          var email = trimVal('fEmail');
+          var cls = trimVal('fClass');
+          var prog = trimVal('fProg');
+          var city = trimVal('fCity');
+
+          if (!parent) {
+            showErr('errParent', "Parent's name is required.");
+            ok = false;
+          }
+          if (!student) {
+            showErr('errStudent', "Student's name is required.");
+            ok = false;
+          }
+          if (!phone || !/^[6-9][0-9]{9}$/.test(phone)) {
+            showErr('errPhone', 'Enter a valid 10-digit mobile number.');
+            ok = false;
+          }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showErr('errEmail', 'Enter a valid email address.');
+            ok = false;
+          }
+          if (!cls) {
+            showErr('errClass', 'Please select a class.');
+            ok = false;
+          }
+          if (!prog) {
+            showErr('errProg', 'Please select a programme.');
+            ok = false;
+          }
+          if (!city) {
+            showErr('errCity', 'City / Location is required.');
+            ok = false;
+          }
+
+          return ok;
+        }
+
+        // --- UTM helpers ---
+        function getUTM(key) {
+          try {
+            var p = new URLSearchParams(window.location.search);
+            return p.get(key) || '';
+          } catch (e) {
+            return '';
+          }
+        }
+
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-          if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-          }
-          if (!ENDPOINT) {
-            msg.style.display = 'block';
-            form.reset();
-            return;
-          }
-          fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+          msg.style.display = 'none';
+          msg.textContent = '';
+
+          if (!validateForm()) return;
+
+          var parent = trimVal('fParent');
+          var student = trimVal('fStudent');
+          var phone = trimVal('fPhone');
+          var email = trimVal('fEmail');
+          var cls = trimVal('fClass');
+          var prog = trimVal('fProg');
+          var city = trimVal('fCity');
+
+          // first_name = parent name (split at first space if possible)
+          var nameParts = parent.split(' ');
+          var firstName = nameParts[0];
+          var lastName = nameParts.slice(1).join(' ') || nameParts[0];
+
+          var payload = {
+            form_id: FORM_ID,
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
+            phone: phone,
+            utm_source: getUTM('utm_source'),
+            utm_medium: getUTM('utm_medium'),
+            utm_campaign: getUTM('utm_campaign'),
+            landing_url: window.location.href,
+            referrer_url: document.referrer || '',
+            custom_fields: {
+              field_field_1796974094816_u2cgz: {
+                label: "Parent's Name",
+                type: 'text',
+                value: parent,
+                map_to: 'parents_name',
+              },
+              field_field_1796974119604_tjrfq: {
+                label: "Student's Name ",
+                type: 'text',
+                value: student,
+                map_to: 'student_full_name',
+              },
+              field_field_1796974142529_ks4oi: {
+                label: 'Mobile Number',
+                type: 'phone',
+                value: phone,
+                map_to: 'phone_number',
+              },
+              field_field_1796974157664_aveqd: {
+                label: 'Email Address',
+                type: 'email',
+                value: email,
+                map_to: 'email',
+              },
+              field_field_1796974306399_3empj: {
+                label: 'Interested Admission Class',
+                type: 'select',
+                value: cls,
+                map_to: 'class',
+              },
+              field_field_1796974407467_ohfsw: {
+                label: 'Interested Programme',
+                type: 'select',
+                value: prog,
+                map_to: 'interested_programme',
+              },
+              field_field_1796974444981_7wyxt: {
+                label: 'City / Location',
+                type: 'text',
+                value: city,
+                map_to: 'city',
+              },
+            },
+          };
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting…';
+
+          var redirectParams = new URLSearchParams({
+            name: parent,
+            email: email,
+            phone: phone,
+          });
+          var thankYouURL = '/thank-you?' + redirectParams.toString();
+
+          fetch(CRM_API, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Api-Key': CRM_API_KEY,
+            },
+            body: JSON.stringify(payload),
+          })
             .then(function () {
-              msg.style.display = 'block';
-              form.reset();
+              window.location.href = thankYouURL;
             })
             .catch(function () {
-              msg.textContent = 'Something went wrong. Please try again.';
-              msg.style.color = '#C50227';
-              msg.style.display = 'block';
+              window.location.href = thankYouURL;
             });
         });
       })();

@@ -1,0 +1,29 @@
+Options -Indexes
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS (uncomment when SSL is active on the server)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# -------------------------------------------------------
+# Clean URL: /thank-you  →  thank-you.html
+# If a request comes in WITHOUT .html and the exact file
+# (without extension) does NOT exist as a directory,
+# serve the matching .html file transparently.
+# -------------------------------------------------------
+
+# 1. Redirect /thank-you.html  →  /thank-you  (strip the extension from the URL bar)
+RewriteCond %{THE_REQUEST} \s/thank-you\.html[\s?] [NC]
+RewriteRule ^thank-you\.html$ /thank-you [R=301,L]
+
+# 2. Internally rewrite /thank-you  →  thank-you.html  (no .html visible in URL)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^\.]+)$ $1.html [L]
+
+# -------------------------------------------------------
+# Error pages (optional – add your own if needed)
+# -------------------------------------------------------
+# ErrorDocument 404 /404.html
